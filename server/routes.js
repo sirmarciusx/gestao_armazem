@@ -40,7 +40,11 @@ function setupRoutes(db) {
             const match = await bcrypt.compare(password, user.password_hash);
             if (!match) return res.status(401).json({ error: 'Usuário ou senha inválidos.' });
 
-            const token = jwt.sign({ id: user.id, username: user.username, role: user.role }, SECRET_KEY, { expiresIn: '8h' });
+            const token = jwt.sign(
+                { id: user.id, username: user.username, role: user.role },
+                SECRET_KEY,
+                { expiresIn: '8h' }
+            );
             res.json({ message: 'Login bem-sucedido!', token });
         });
     });
@@ -52,7 +56,8 @@ function setupRoutes(db) {
 
         const faturamentoSql = `SELECT SUM(valor_total) as total FROM vendas WHERE DATE(data_venda, 'localtime') = DATE(?)`;
         const vendasSql = `SELECT COUNT(id) as count FROM vendas WHERE DATE(data_venda, 'localtime') = DATE(?)`;
-        const estoqueBaixoSql = `SELECT COUNT(id) as count FROM produtos WHERE is_active = 1 AND quantidade <= estoque_minimo AND estoque_minimo > 0`;
+        const estoqueBaixoSql =
+            `SELECT COUNT(id) as count FROM produtos WHERE is_active = 1 AND quantidade <= estoque_minimo AND estoque_minimo > 0`;
 
         db.get(faturamentoSql, [today], (err, row) => {
             if (err) return res.status(500).json({ error: 'Erro ao buscar faturamento.' });
@@ -84,7 +89,8 @@ function setupRoutes(db) {
     // Rota POST para criar um novo produto (apenas Gerente)
     router.post('/produtos', verifyToken, checkRole('gerente'), (req, res) => {
         const { nome, quantidade, preco, estoque_minimo } = req.body;
-        if (!nome || quantidade === undefined) return res.status(400).json({ error: 'Nome e quantidade são obrigatórios.' });
+        if (!nome || quantidade === undefined)
+            return res.status(400).json({ error: 'Nome e quantidade são obrigatórios.' });
         
         const sql = `INSERT INTO produtos (nome, quantidade, preco, estoque_minimo) VALUES (?, ?, ?, ?)`;
         db.run(sql, [nome, quantidade, preco || 0, estoque_minimo || 0], function(err) {
@@ -97,7 +103,8 @@ function setupRoutes(db) {
     router.put('/produtos/:id', verifyToken, checkRole('gerente'), (req, res) => {
         const { nome, preco, estoque_minimo } = req.body;
         const { id } = req.params;
-        if (!nome || preco === undefined || estoque_minimo === undefined) return res.status(400).json({ error: 'Nome, preço e estoque mínimo são obrigatórios.' });
+        if (!nome || preco === undefined || estoque_minimo === undefined)
+            return res.status(400).json({ error: 'Nome, preço e estoque mínimo são obrigatórios.' });
         
         const sql = `UPDATE produtos SET nome = ?, preco = ?, estoque_minimo = ? WHERE id = ?`;
         db.run(sql, [nome, preco, estoque_minimo, id], function(err) {
@@ -121,7 +128,8 @@ function setupRoutes(db) {
     // Rota POST para adicionar estoque (apenas Gerente)
     router.post('/produtos/estoque', verifyToken, checkRole('gerente'), (req, res) => {
         const { produtoId, quantidadeAdicionar } = req.body;
-        if (!produtoId || !quantidadeAdicionar) return res.status(400).json({ error: 'ID do produto e quantidade são obrigatórios.' });
+        if (!produtoId || !quantidadeAdicionar)
+            return res.status(400).json({ error: 'ID do produto e quantidade são obrigatórios.' });
         
         const sql = `UPDATE produtos SET quantidade = quantidade + ? WHERE id = ?`;
         db.run(sql, [quantidadeAdicionar, produtoId], function(err) {
@@ -146,7 +154,8 @@ function setupRoutes(db) {
                     const sql = `UPDATE produtos SET quantidade = quantidade - ? WHERE id = ? AND quantidade >= ?`;
                     db.run(sql, [item.quantidade, item.id, item.quantidade], function(err) {
                         if (err) return reject(new Error('Erro no banco de dados ao atualizar estoque.'));
-                        if (this.changes === 0) return reject(new Error(`Estoque insuficiente para o produto: ${item.nome}`));
+                        if (this.changes === 0)
+                            return reject(new Error(`Estoque insuficiente para o produto: ${item.nome}`));
                         resolve();
                     });
                 });
@@ -156,15 +165,24 @@ function setupRoutes(db) {
                 .then(() => {
                     const sqlVenda = `INSERT INTO vendas (valor_total) VALUES (?)`;
                     db.run(sqlVenda, [valorTotalVenda], function(err) {
-                        if (err) { db.run("ROLLBACK;"); return res.status(500).json({ error: 'Erro ao registrar a venda.' }); }
+                        if (err) {
+                            db.run("ROLLBACK;");
+                            return res.status(500).json({ error: 'Erro ao registrar a venda.' });
+                        }
                         const vendaId = this.lastID;
-                        const sqlItem = `INSERT INTO venda_itens (venda_id, produto_id, produto_nome, quantidade, preco_unitario) VALUES (?, ?, ?, ?, ?)`;
+                        const sqlItem =
+                            `INSERT INTO venda_itens (venda_id, produto_id, produto_nome, quantidade, preco_unitario) VALUES (?, ?, ?, ?, ?)`;
                         const promisesItens = itensVendidos.map(item => {
                             return new Promise((resolve, reject) => {
-                                db.run(sqlItem, [vendaId, item.id, item.nome, item.quantidade, item.preco], (itemErr) => {
-                                    if (itemErr) return reject(new Error('Erro ao registrar item da venda.'));
-                                    resolve();
-                                });
+                                db.run(
+                                    sqlItem,
+                                    [vendaId, item.id, item.nome, item.quantidade, item.preco],
+                                    (itemErr) => {
+                                        if (itemErr)
+                                            return reject(new Error('Erro ao registrar item da venda.'));
+                                        resolve();
+                                    }
+                                );
                             });
                         });
                         Promise.all(promisesItens)
@@ -184,7 +202,8 @@ function setupRoutes(db) {
     router.get('/relatorios/vendas', verifyToken, checkRole('gerente'), (req, res) => {
         const { inicio, fim } = req.query;
         if (!inicio || !fim) return res.status(400).json({ error: 'Data de início e fim são obrigatórias.' });
-        const sql = `SELECT v.id, strftime('%Y-%m-%dT%H:%M:%SZ', v.data_venda) as data_venda, v.valor_total, GROUP_CONCAT(vi.produto_nome || ' (' || vi.quantidade || 'x)', '; ') as itens FROM vendas v JOIN venda_itens vi ON v.id = vi.venda_id WHERE v.data_venda BETWEEN ? AND ? GROUP BY v.id ORDER BY v.data_venda DESC;`;
+        const sql =
+            `SELECT v.id, strftime('%Y-%m-%dT%H:%M:%SZ', v.data_venda) as data_venda, v.valor_total, GROUP_CONCAT(vi.produto_nome || ' (' || vi.quantidade || 'x)', '; ') as itens FROM vendas v JOIN venda_itens vi ON v.id = vi.venda_id WHERE v.data_venda BETWEEN ? AND ? GROUP BY v.id ORDER BY v.data_venda DESC;`;
         db.all(sql, [inicio, fim], (err, rows) => {
             if (err) return res.status(500).json({ error: 'Erro ao buscar relatório de vendas.' });
             res.json({ data: rows });
@@ -193,7 +212,8 @@ function setupRoutes(db) {
 
     // ROTA para buscar relatório de estoque baixo
     router.get('/relatorios/estoque-baixo', verifyToken, checkRole('gerente'), (req, res) => {
-        const sql = `SELECT id, nome, quantidade, estoque_minimo FROM produtos WHERE is_active = 1 AND quantidade <= estoque_minimo AND estoque_minimo > 0 ORDER BY nome;`;
+        const sql =
+            `SELECT id, nome, quantidade, estoque_minimo FROM produtos WHERE is_active = 1 AND quantidade <= estoque_minimo AND estoque_minimo > 0 ORDER BY nome;`;
         db.all(sql, [], (err, rows) => {
             if (err) return res.status(500).json({ error: 'Erro ao buscar relatório de estoque baixo.' });
             res.json({ data: rows });

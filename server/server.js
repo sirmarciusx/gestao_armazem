@@ -89,6 +89,18 @@ async function createAndUpdateTables(db) {
     });
 }
 
-// (O restante do arquivo, como a função seedUsers, permanece o mesmo)
-async function seedUsers(db) { const insertUserSql = `INSERT OR IGNORE INTO usuarios (username, password_hash, role) VALUES (?, ?, ?)`; const gerenteHash = await bcrypt.hash('senha123', 10); await new Promise(resolve => db.run(insertUserSql, ['gerente', gerenteHash, 'gerente'], resolve)); const operadorHash = await bcrypt.hash('senha456', 10); await new Promise(resolve => db.run(insertUserSql, ['operador', operadorHash, 'operador'], resolve)); console.log('Usuários padrão verificados/criados.'); }
+async function seedUsers(db) {
+    const insertUserSql =
+        `INSERT OR IGNORE INTO usuarios (username, password_hash, role) VALUES (?, ?, ?)`;
+    const gerenteHash = await bcrypt.hash('senha123', 10);
+    await new Promise(resolve =>
+        db.run(insertUserSql, ['gerente', gerenteHash, 'gerente'], resolve)
+    );
+    const operadorHash = await bcrypt.hash('senha456', 10);
+    await new Promise(resolve =>
+        db.run(insertUserSql, ['operador', operadorHash, 'operador'], resolve)
+    );
+    console.log('Usuários padrão verificados/criados.');
+}
+
 initializeServer().catch(err => { console.error("Falha fatal ao inicializar o servidor:", err); process.exit(1); });

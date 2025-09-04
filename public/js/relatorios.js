@@ -24,7 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const lowStockList = document.getElementById('low-stock-list');
 
     // Helper para formatar moeda
-    const formatCurrency = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value || 0);
+    const formatCurrency = (value) =>
+        new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        }).format(value || 0);
 
     // --- LÓGICA DO RELATÓRIO DE VENDAS POR PERÍODO ---
     async function fetchSalesReport(startDate, endDate) {
