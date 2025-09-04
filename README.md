@@ -121,9 +121,6 @@ Principais itens ignorados:
 
 Consulte o arquivo `.gitignore` para a lista completa.
 
-## Suporte e Contato
-
-Em caso de dúvidas, sugestões ou problemas, entre em contato pelo e-mail: suporte@armazemdigital.com
 
 ## Licença
 
