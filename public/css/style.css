@@ -1,0 +1,79 @@
+/* ... (todo o CSS anterior permanece o mesmo) ... */
+.search-result-item .actions button { margin-left: 5px; }
+
+/* --- NOVO ESTILO PARA O MODAL DE ESTOQUE --- */
+#stock-modal .modal-content {
+    max-width: 900px; /* Uma janela maior */
+    width: 90%;
+}
+#stock-modal-body {
+    max-height: 60vh; /* Altura máxima de 60% da tela */
+    overflow-y: auto; /* Adiciona barra de rolagem se necessário */
+    text-align: left;
+}
+
+.alert-like-modal .modal-content { max-width: 400px; }
+/* ... (o restante do CSS permanece o mesmo) ... */
+
+/* (O código completo está abaixo para evitar omissões) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+:root { --primary-color: #4CAF50; --primary-hover: #45a049; --danger-color: #f44336; --danger-hover: #da190b; --text-dark: #333; --text-light: #666; --background-light: #f4f7f6; --white: #fff; --border-color: #ddd; }
+body { font-family: 'Roboto', sans-serif; margin: 0; background-color: var(--background-light); color: var(--text-dark); }
+header { background-color: #2d2d2d; color: var(--white); padding: 1em 2em; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+header h1 { margin: 0; font-size: 1.5em; }
+.user-panel { display: flex; align-items: center; gap: 20px; }
+.user-panel a, .user-panel button { color: var(--primary-color); text-decoration: none; font-weight: 500; background: none; border: none; font-size: 1em; }
+.container { padding: 2em; max-width: 1200px; margin: auto; }
+input, select, button { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid var(--border-color); font-size: 1em; font-family: 'Roboto', sans-serif; }
+button { background-color: var(--primary-color); color: var(--white); border: none; cursor: pointer; transition: background-color 0.2s; }
+button:hover { background-color: var(--primary-hover); }
+table { width: 100%; border-collapse: collapse; margin-top: 1em; background-color: var(--white); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+th, td { border: 1px solid #eee; padding: 12px; text-align: left; }
+th { background-color: #f9f9f9; font-weight: 500; }
+hr { margin: 2em 0; border: 0; border-top: 1px solid #eee; }
+.management-forms, .sales-section, .live-total-section { display: flex; gap: 2em; flex-wrap: wrap; margin-bottom: 1.5em; padding: 1.5em; background-color: var(--white); border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+form, .sale-form { display: flex; flex-direction: column; align-items: flex-start; }
+#cart-list { list-style-type: none; padding: 0; width: 100%;}
+#cart-list li { margin-bottom: 5px; padding: 5px; border-radius: 4px; }
+#cart-list button { margin-left: 10px; padding: 2px 5px; font-size: 0.8em; }
+.version-text { font-size: 0.6em; opacity: 0.8; font-weight: normal; }
+.live-total-section { padding: 0; justify-content: center; background-color: #2d2d2d; color: var(--white); }
+.total-display { display: flex; flex-direction: column; text-align: center; padding: 1em 2em; }
+.total-display span:first-child { font-size: 1.2em; font-weight: 500; opacity: 0.7; letter-spacing: 1px; }
+#cart-total-display { font-size: 3.5em; font-weight: 700; color: var(--primary-color); }
+.analytics-container { display: flex; justify-content: space-around; gap: 1.5em; padding: 0; background: none; box-shadow: none; }
+.stat-card { background-color: var(--white); padding: 1.5em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; flex-grow: 1; }
+.stat-title { font-size: 1em; color: var(--text-light); display: block; margin-bottom: 10px; font-weight: 500; }
+.stat-value { font-size: 2em; font-weight: 700; color: var(--text-dark); }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 700px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-align: center;}
+.modal-content h3 { margin-top: 0; }
+.modal-content form { width: 100%; text-align: left; }
+.modal-content input { width: calc(100% - 22px); }
+.modal-buttons { margin-top: 15px; text-align: right; }
+.modal-buttons button.cancel-btn { background-color: #777; }
+.modal-buttons button.cancel-btn:hover { background-color: #666; }
+#search-results-list { max-height: 400px; overflow-y: auto; text-align: left; }
+.search-result-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
+.search-result-item .info { flex-grow: 1; }
+.search-result-item .info .stock { font-size: 0.9em; color: var(--text-light); }
+.search-result-item .actions input { width: 50px; text-align: center; }
+.search-result-item .actions button { margin-left: 5px; }
+.alert-like-modal .modal-content { max-width: 400px; }
+.alert-like-modal-title { font-size: 1.5em; font-weight: 700; margin-bottom: 15px; }
+.alert-like-modal-message { font-size: 1.1em; margin-bottom: 25px; }
+#alert-modal.success .alert-like-modal-title { color: var(--primary-color); }
+#alert-modal.error .alert-like-modal-title { color: var(--danger-color); }
+#alert-modal.warning .alert-like-modal-title { color: #ff9800; }
+#confirm-modal .alert-like-modal-title { color: var(--text-dark); }
+#alert-ok-btn, .confirm-buttons button { display: inline-block; min-width: 100px; }
+.confirm-buttons button.confirm-yes-btn { background-color: var(--primary-color); }
+.confirm-buttons button.confirm-yes-btn:hover { background-color: var(--primary-hover); }
+.confirm-buttons button.confirm-no-btn { background-color: var(--danger-color); }
+.confirm-buttons button.confirm-no-btn:hover { background-color: var(--danger-hover); }
+button.delete-btn { background-color: var(--danger-color); margin-left: 5px; }
+button.delete-btn:hover { background-color: var(--danger-hover); }
+.login-container { max-width: 400px; margin: 100px auto; padding: 2em; border: 1px solid #ccc; border-radius: 8px; background-color: #fff; }
+.login-container form { width: 100%; }
+.login-container input { width: calc(100% - 22px); }
+.error-message { color: red; }

@@ -1,0 +1,22 @@
+# Dependências
+/node_modules
+
+# Arquivos de Banco de Dados
+/server/database/*.db
+
+# Arquivos de Backup
+/server/backups/
+
+# Arquivos de log e temporários
+*.log
+*.tmp
+
+# Configurações do VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Outros arquivos sensíveis ou gerados
+.env

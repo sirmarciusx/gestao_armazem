@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - MAPER PDV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>MAPER PDV <span class="version-text">Versão 1.0</span></h1>
+        <div class="user-panel">
+            <span id="user-info">Carregando...</span>
+            <button id="view-stock-btn">Ver Estoque</button> <a href="/relatorios.html" id="reports-link" style="display: none;">Relatórios</a>
+            <button id="logout-btn">Sair</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        </div>
+
+    <div id="stock-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Lista de Produtos em Estoque</h3>
+            <div id="stock-modal-body">
+                <button id="load-products-btn">Atualizar Lista</button>
+                <table id="product-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nome</th><th>Preço</th><th>Qtd. em Estoque</th><th>Estoque Mínimo</th>
+                            <th id="actions-header" style="display: none;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list"></tbody>
+                </table>
+            </div>
+            <div class="modal-buttons">
+                <button type="button" id="close-stock-modal-btn" class="cancel-btn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Editar Produto</h3>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+                <label for="edit-product-name">Nome do Produto</label>
+                <input type="text" id="edit-product-name" required>
+                <label for="edit-product-price">Preço</label>
+                <input type="number" id="edit-product-price" step="0.01" min="0" required>
+                <label for="edit-product-min-stock">Estoque Mínimo</label>
+                <input type="number" id="edit-product-min-stock" min="0" required>
+                <div class="modal-buttons">
+                    <button type="button" id="cancel-edit-btn" class="cancel-btn">Cancelar</button>
+                    <button type="submit">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <audio id="audio-add-item" src="/sounds/item-adicionado.mp3" preload="auto"></audio>
+    <audio id="audio-success" src="/sounds/venda-sucesso.mp3" preload="auto"></audio>
+    <script src="/js/dashboard.js"></script>
+    
+    <div class="container"> <section id="analytics-section" class="analytics-container" style="display: none;"> <div class="stat-card"> <span class="stat-title">Faturamento Hoje</span> <span id="stat-faturamento" class="stat-value">R$ 0,00</span> </div> <div class="stat-card"> <span class="stat-title">Vendas Hoje</span> <span id="stat-vendas" class="stat-value">0</span> </div> <div class="stat-card"> <span class="stat-title">Estoque Baixo</span> <span id="stat-estoque-baixo" class="stat-value">0</span> </div> </section> <section id="manager-section" class="management-forms"> <section id="add-product-section"> <form id="add-product-form"> <h3>Cadastrar Novo Produto</h3> <input type="text" id="product-name" placeholder="Nome do Produto" required> <input type="number" id="product-quantity" placeholder="Quantidade Inicial" min="0" required> <input type="number" id="product-price" placeholder="Preço (ex: 10.50)" step="0.01" min="0" required> <input type="number" id="product-min-stock" placeholder="Estoque Mínimo" min="0" required> <button type="submit">Cadastrar Produto</button> </form> </section> <form id="add-stock-form"> <h3>Adicionar Estoque</h3> <input type="text" id="stock-search" placeholder="Buscar produto"> <select id="product-select-stock" required> <option value="">Selecione um produto...</option> </select> <input type="number" id="stock-quantity" placeholder="Quantidade a Adicionar" min="1" required> <button type="submit">Adicionar ao Estoque</button> </form> </section> <hr id="manager-hr" /> <section class="live-total-section"> <div class="total-display"> <span>TOTAL</span> <span id="cart-total-display">R$ 0,00</span> </div> </section> <section class="sales-section"> <h2>Registrar Venda</h2> <div class="sale-form"> <input type="text" id="sale-search" placeholder="Digite o nome do produto"> <button id="sale-search-btn">Buscar</button> </div> <h3>Carrinho</h3> <ul id="cart-list"> <li>Carrinho vazio.</li> </ul> <button id="finalize-sale-btn">Finalizar Venda</button> </section> </div>
+    <div id="search-modal-overlay" class="modal-overlay"> <div class="modal-content"> <h3>Resultados da Busca</h3> <div id="search-results-list"></div> <div class="modal-buttons"> <button type="button" id="close-search-modal-btn" class="cancel-btn">Fechar</button> </div> </div> </div>
+    <div id="alert-modal" class="modal-overlay alert-like-modal"> <div class="modal-content"> <h3 id="alert-modal-title" class="alert-like-modal-title">Título</h3> <p id="alert-modal-message" class="alert-like-modal-message">Mensagem.</p> <button id="alert-ok-btn">OK</button> </div> </div>
+    <div id="confirm-modal" class="modal-overlay alert-like-modal"> <div class="modal-content"> <h3 id="confirm-modal-title" class="alert-like-modal-title">Confirmar Ação</h3> <p id="confirm-modal-message" class="alert-like-modal-message">Tem certeza?</p> <div class="confirm-buttons"> <button id="confirm-no-btn" class="confirm-no-btn">Não</button> <button id="confirm-yes-btn" class="confirm-yes-btn">Sim</button> </div> </div> </div>
+</body>
